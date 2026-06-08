@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emeraldeye"
+version = "1.1.0"
+description = "TLS-based remote administration protocol with reverse-connecting agents."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "volts-inventory" }]
+dependencies = [
+    "cryptography>=41.0",
+    "rich>=13.0",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Security :: Cryptography",
+]
+
+[project.scripts]
+emeraldeye-server = "emeraldeye.server:main"
+emeraldeye-agent = "emeraldeye.agent:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
